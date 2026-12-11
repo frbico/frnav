@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>frnav 随手收藏</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/><path d="M9 8h6m-6 4h4"/></svg></span><div><h1>随手收藏<span>frnav</span></h1><a class="site-url" href="https://nav.ssxi.de/" target="_blank" rel="noopener noreferrer">https://nav.ssxi.de <span aria-hidden="true">↗</span></a></div></div>
+    <button id="login" class="account" type="button" title="连接 / 登录后台"><span id="connection-dot" class="dot"></span><span id="connection-label">连接中</span><span aria-hidden="true">↗</span></button>
+  </header>
+  <main>
+    <section id="bookmark-status" class="bookmark-status" aria-live="polite" data-state="idle">
+      <span id="status-icon" class="status-icon" aria-hidden="true">＋</span>
+      <div class="status-copy"><h2 id="status-title">检测中…</h2><p id="status-detail" hidden></p></div>
+      <button id="check-status" class="icon-button" type="button" title="重新检测收藏状态" aria-label="重新检测收藏状态">↻</button>
+    </section>
+    <form id="bookmark-form">
+      <div class="section-heading"><span class="eyebrow">书签信息</span><button id="current-page" type="button" class="text-button">使用当前页面 <span aria-hidden="true">↙</span></button></div>
+      <label for="name">标题</label>
+      <input id="name" name="name" maxlength="120" required placeholder="书签标题" autocomplete="off">
+      <label for="url">网址</label>
+      <input id="url" name="url" type="url" maxlength="2048" required placeholder="https://example.com" autocomplete="off" spellcheck="false">
+      <div class="label-row"><label for="category">保存位置</label><button id="refresh" type="button" class="text-button" title="刷新分类">刷新分类</button></div>
+      <div class="select-wrap"><select id="category" name="category" required disabled><option value="">正在加载分类…</option></select></div>
+      <details id="description-details"><summary>添加备注 <span>选填</span></summary><label for="desc" class="sr-only">描述</label><textarea id="desc" name="desc" maxlength="1000" rows="2" placeholder="输入备注"></textarea></details>
+      <div class="privacy"><div><label for="private">私密收藏</label><p id="privacy-hint">公开可见</p></div><label class="switch"><input id="private" type="checkbox" aria-label="私密收藏"><span></span></label></div>
+      <button id="save" type="submit" class="primary" disabled>收藏到导航站 <span aria-hidden="true">＋</span></button>
+      <button id="remove" type="button" class="delete-button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg>删除收藏</button>
+    </form>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <button id="acknowledge" class="secondary" type="button" hidden>已核对后台，解除操作锁定</button>
+    <section class="backup" aria-label="备份">
+      <div class="backup-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17H6a4 4 0 0 1-.6-8A6.5 6.5 0 0 1 18 8a4.5 4.5 0 0 1 0 9h-1M12 11v10m-3-3 3 3 3-3"/></svg></div>
+      <div class="backup-copy"><h2>云端备份</h2><p>全部书签与分类 · WebDAV</p></div><button id="backup" type="button" class="secondary" disabled>立即备份 <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+  <footer><span>快捷键</span><kbd id="shortcut">Alt+Shift+B</kbd><button id="shortcuts" type="button" class="text-button">修改快捷键 ↗</button></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

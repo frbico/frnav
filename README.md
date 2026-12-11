@@ -13,6 +13,8 @@
   一个优雅、快速、易于部署的书签（网址）收藏与分享平台，基于 Cloudflare Pages + Pages Functions + D1 + KV 构建，并在原项目基础上结合个人使用习惯持续二次开发。
 </p>
 
+配套浏览器扩展：[frnav 随手收藏](extension/README.md) · [下载安装包](https://github.com/frbico/frnav/releases/tag/extension-v1.1.2)。支持复用后台登录、快捷键收藏当前页面、收藏检测与删除、一键 WebDAV 备份，无需修改现有 Cloudflare 部署。
+
 <p align="center">
   <a href="https://github.com/frbico/frnav/stargazers"><img src="https://img.shields.io/github/stars/frbico/frnav?style=flat-square&logo=github&color=yellow" alt="Stars"></a>
   <a href="https://github.com/frbico/frnav/network/members"><img src="https://img.shields.io/github/forks/frbico/frnav?style=flat-square&logo=github&color=blue" alt="Forks"></a>
